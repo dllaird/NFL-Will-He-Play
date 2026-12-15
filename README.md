@@ -10,6 +10,8 @@ chance he plays.
 
 ## The site
 
+Live at https://dllaird.github.io/NFL-Will-He-Play/ (published by `.github/workflows/site.yml`). To run it locally:
+
 ```
 npm install && npm run build      # the page, into web/dist
 python server.py                  # then open http://127.0.0.1:8502
