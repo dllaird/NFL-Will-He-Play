@@ -1,0 +1,221 @@
+{
+ "day1": {
+  "forward": [
+   "practice_day1",
+   "snap_history",
+   "injury",
+   "position",
+   "prev_report",
+   "player_record",
+   "veteran"
+  ],
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm_groups": [
+   "practice_day1",
+   "injury",
+   "position",
+   "snap_history",
+   "played_last",
+   "prev_report",
+   "streak",
+   "q_record",
+   "team_tendency",
+   "team_listing",
+   "player_record",
+   "veteran",
+   "background",
+   "schedule",
+   "betting_line",
+   "venue"
+  ],
+  "lightgbm": {
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "n_estimators": 1000,
+   "learning_rate": 0.02
+  },
+  "cv": {
+   "spline": 0.41910950893042426,
+   "lightgbm": 0.4040345104990375
+  }
+ },
+ "day2": {
+  "forward": [
+   "practice_day2",
+   "snap_history",
+   "injury",
+   "position",
+   "player_record",
+   "prev_report",
+   "played_last",
+   "background"
+  ],
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm_groups": [
+   "practice_day2",
+   "injury",
+   "position",
+   "snap_history",
+   "played_last",
+   "prev_report",
+   "streak",
+   "q_record",
+   "team_tendency",
+   "team_listing",
+   "player_record",
+   "veteran",
+   "background",
+   "schedule",
+   "betting_line",
+   "venue"
+  ],
+  "lightgbm": {
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "n_estimators": 1000,
+   "learning_rate": 0.02
+  },
+  "cv": {
+   "spline": 0.35214813947421664,
+   "lightgbm": 0.34036303819257874
+  }
+ },
+ "final": {
+  "forward": [
+   "status",
+   "final_practice",
+   "snap_history",
+   "position",
+   "team_tendency",
+   "daily_practice",
+   "player_record",
+   "injury",
+   "prev_report",
+   "played_last"
+  ],
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm_groups": [
+   "status",
+   "final_practice",
+   "daily_practice",
+   "practice_trend",
+   "injury",
+   "position",
+   "snap_history",
+   "played_last",
+   "prev_report",
+   "streak",
+   "q_record",
+   "team_tendency",
+   "team_listing",
+   "player_record",
+   "veteran",
+   "background",
+   "schedule",
+   "betting_line",
+   "venue"
+  ],
+  "lightgbm": {
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "n_estimators": 500,
+   "learning_rate": 0.02
+  },
+  "cv": {
+   "spline": 0.4842707169710761,
+   "lightgbm": 0.4778362173060661
+  }
+ },
+ "day3": {
+  "forward": [
+   "practice_day3",
+   "snap_history",
+   "injury",
+   "position",
+   "player_record",
+   "prev_report",
+   "played_last",
+   "veteran"
+  ],
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm_groups": [
+   "practice_day3",
+   "injury",
+   "position",
+   "snap_history",
+   "played_last",
+   "prev_report",
+   "streak",
+   "q_record",
+   "team_tendency",
+   "team_listing",
+   "player_record",
+   "veteran",
+   "background",
+   "schedule",
+   "betting_line",
+   "venue"
+  ],
+  "lightgbm": {
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "n_estimators": 1000,
+   "learning_rate": 0.02
+  },
+  "cv": {
+   "spline": 0.2894432925626785,
+   "lightgbm": 0.27288539686254354
+  }
+ },
+ "cleared": {
+  "forward": [
+   "practice_day3",
+   "snap_history",
+   "veteran",
+   "position",
+   "player_record",
+   "played_last",
+   "background",
+   "injury"
+  ],
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm_groups": [
+   "practice_day3",
+   "injury",
+   "position",
+   "snap_history",
+   "played_last",
+   "prev_report",
+   "streak",
+   "q_record",
+   "team_tendency",
+   "team_listing",
+   "player_record",
+   "veteran",
+   "background",
+   "schedule",
+   "betting_line",
+   "venue"
+  ],
+  "lightgbm": {
+   "num_leaves": 15,
+   "min_child_samples": 100,
+   "n_estimators": 500,
+   "learning_rate": 0.02
+  },
+  "cv": {
+   "spline": 0.1705441604538494,
+   "lightgbm": 0.1600711583220509
+  }
+ }
+}

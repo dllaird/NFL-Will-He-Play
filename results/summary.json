@@ -1,0 +1,93 @@
+{
+ "forward": [
+  "status",
+  "final_practice",
+  "snap_history",
+  "position",
+  "team_tendency",
+  "daily_practice",
+  "injury",
+  "prev_report",
+  "q_record",
+  "played_last",
+  "background",
+  "practice_trend"
+ ],
+ "lasso_C": 0.05,
+ "lasso_groups": [
+  "status",
+  "final_practice",
+  "daily_practice",
+  "practice_trend",
+  "injury",
+  "position",
+  "snap_history",
+  "played_last",
+  "prev_report",
+  "streak",
+  "q_record",
+  "team_tendency",
+  "background",
+  "schedule",
+  "betting_line",
+  "venue"
+ ],
+ "boost_groups": [
+  "status",
+  "final_practice",
+  "snap_history",
+  "position",
+  "team_tendency",
+  "injury",
+  "practice_trend",
+  "prev_report",
+  "q_record",
+  "played_last",
+  "background",
+  "daily_practice",
+  "schedule",
+  "betting_line",
+  "streak"
+ ],
+ "tuned": {
+  "glm_all": {
+   "C": 0.3
+  },
+  "glm_forward": {
+   "C": 1.0
+  },
+  "spline": {
+   "C": 0.3
+  },
+  "lightgbm": {
+   "num_leaves": 7,
+   "min_child_samples": 80,
+   "n_estimators": 1000,
+   "learning_rate": 0.02
+  },
+  "lightgbm_selected": {
+   "num_leaves": 7,
+   "min_child_samples": 80,
+   "n_estimators": 1000,
+   "learning_rate": 0.02
+  },
+  "random_forest": {
+   "min_samples_leaf": 10,
+   "max_features": 0.2
+  },
+  "neural_net": {
+   "alpha": 1.0,
+   "hidden_layer_sizes": [
+    32,
+    16
+   ]
+  }
+ },
+ "best_on_test": "LightGBM, selected",
+ "half_lives": {
+  "LightGBM, all inputs": null,
+  "Spline logistic, forward-selected": null,
+  "Status + final practice": null
+ },
+ "seconds": 854
+}

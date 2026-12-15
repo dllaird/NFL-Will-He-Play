@@ -1,0 +1,13 @@
+model,half_life,fwd_cv_log_loss
+Status + final practice,none,0.5553027815356568
+Status + final practice,6,0.5554332481824933
+Status + final practice,3,0.5555889083659737
+Status + final practice,1.5,0.5559266817736863
+"Spline logistic, forward-selected",none,0.501336433330431
+"Spline logistic, forward-selected",6,0.5013910791603069
+"Spline logistic, forward-selected",3,0.5017623784579016
+"Spline logistic, forward-selected",1.5,0.5031338480621219
+"LightGBM, all inputs",none,0.4938012642925009
+"LightGBM, all inputs",6,0.4938845879976543
+"LightGBM, all inputs",3,0.49496664248727884
+"LightGBM, all inputs",1.5,0.49719735755961897

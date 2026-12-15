@@ -1,0 +1,71 @@
+name: Publish the board
+
+# Keeps the public site up to date. GitHub Pages serves the gh-pages branch; this job rewrites that branch.
+#
+# Every half hour a run reads each club's injury-report page for the week, rescores and publishes. Around games
+# (one live, or one kicking off within five hours) a run keeps going, updating every 15 minutes, for a little over
+# five hours (a job may run for six); while it is still going the next scheduled run waits its turn.
+#
+# Scheduled runs only happen while the repository is public, where GitHub Actions is free.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: ${{ github.event_name == 'push' }}    # new code replaces the running job at once
+
+jobs:
+  publish:
+    if: github.repository_visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: pip install -q -r requirements.txt && npm ci
+      - name: Build the page
+        run: npm run build
+        env:
+          VITE_BOARD_URL: board.json
+      - name: Restore the downloaded nflverse files and the week's status log
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/live/nflverse
+            data/live/status_log.csv
+            data/live/update_status.json
+          key: live-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: live-
+      - name: Score the board and publish it every 15 minutes around games
+        run: |
+          mkdir site && cp -r web/dist/. site/
+          git init -q site
+          git -C site config user.name "github-actions[bot]"
+          git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C site remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          python -W ignore publish.py site --watch 320 --push
+      - name: Keep the downloads for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/live/nflverse
+            data/live/status_log.csv
+            data/live/update_status.json
+          key: live-${{ github.run_id }}-${{ github.run_attempt }}

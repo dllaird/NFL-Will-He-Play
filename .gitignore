@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+# cached web pages (about 700 MB); everything else in data/ is rebuilt from them by the scripts
+data/raw/
+# the live board's downloads and output (willheplay/live.py)
+data/live/
+node_modules/
+web/dist/
+*.tsbuildinfo
